@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simulador Derecho Comercial</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#222;
+}
+
+.question{
+    margin-bottom:25px;
+    padding:20px;
+    background:#fafafa;
+    border-left:5px solid #0077cc;
+    border-radius:5px;
+}
+
+.question p{
+    font-weight:bold;
+}
+
+label{
+    display:block;
+    margin:8px 0;
+}
+
+button{
+    background:#0077cc;
+    color:white;
+    border:none;
+    padding:15px 25px;
+    font-size:18px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.incorrect{
+    color:red;
+    font-weight:bold;
+}
+
+.feedback{
+    margin-top:10px;
+    padding:10px;
+    border-radius:5px;
+    background:#eee;
+}
+
+#resultado{
+    margin-top:30px;
+    padding:20px;
+    background:#eef7ee;
+    border-radius:10px;
+    display:none;
+    font-size:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Simulador de Derecho Comercial ⚖️</h1>
+
+<form id="quizForm">
+
+<!-- 1 -->
+<div class="question">
+<p>1. La prima es el contrato de seguro.</p>
+
+<label><input type="radio" name="q1" value="V"> Verdadero</label>
+<label><input type="radio" name="q1" value="F"> Falso</label>
+
+<div class="feedback" id="f1"></div>
+</div>
+
+<!-- 2 -->
+<div class="question">
+<p>2. Para ser comerciante es necesario matricularse.</p>
+
+<label><input type="radio" name="q2" value="V"> Verdadero</label>
+<label><input type="radio" name="q2" value="F"> Falso</label>
+
+<div class="feedback" id="f2"></div>
+</div>
+
+<!-- 3 -->
+<div class="question">
+<p>3. En la prenda común el acreedor conserva el bien.</p>
+
+<label><input type="radio" name="q3" value="V"> Verdadero</label>
+<label><input type="radio" name="q3" value="F"> Falso</label>
+
+<div class="feedback" id="f3"></div>
+</div>
+
+<!-- 4 -->
+<div class="question">
+<p>4. La caducidad de la prenda con registro ocurre a los 5 años.</p>
+
+<label><input type="radio" name="q4" value="V"> Verdadero</label>
+<label><input type="radio" name="q4" value="F"> Falso</label>
+
+<div class="feedback" id="f4"></div>
+</div>
+
+<!-- 5 -->
+<div class="question">
+<p>5. Los libros pueden conservarse en sistemas magnéticos.</p>
+
+<label><input type="radio" name="q5" value="V"> Verdadero</label>
+<label><input type="radio" name="q5" value="F"> Falso</label>
+
+<div class="feedback" id="f5"></div>
+</div>
+
+<!-- 6 -->
+<div class="question">
+<p>6. El franquiciado debe respetar el acuerdo de confidencialidad.</p>
+
+<label><input type="radio" name="q6" value="V"> Verdadero</label>
+<label><input type="radio" name="q6" value="F"> Falso</label>
+
+<div class="feedback" id="f6"></div>
+</div>
+
+<!-- 7 -->
+<div class="question">
+<p>7. El tomador del leasing debe obligatoriamente comprar el bien.</p>
+
+<label><input type="radio" name="q7" value="V"> Verdadero</label>
+<label><input type="radio" name="q7" value="F"> Falso</label>
+
+<div class="feedback" id="f7"></div>
+</div>
+
+<!-- 8 -->
+<div class="question">
+<p>8. El suministrante debe entregar productos en forma reiterada y permanente.</p>
+
+<label><input type="radio" name="q8" value="V"> Verdadero</label>
+<label><input type="radio" name="q8" value="F"> Falso</label>
+
+<div class="feedback" id="f8"></div>
+</div>
+
+<!-- 9 -->
+<div class="question">
+<p>9. Los profesionales liberales están obligados a llevar contabilidad.</p>
+
+<label><input type="radio" name="q9" value="V"> Verdadero</label>
+<label><input type="radio" name="q9" value="F"> Falso</label>
+
+<div class="feedback" id="f9"></div>
+</div>
+
+<!-- 10 -->
+<div class="question">
+<p>10. Las organizaciones empresariales deben llevar contabilidad.</p>
+
+<label><input type="radio" name="q10" value="V"> Verdadero</label>
+<label><input type="radio" name="q10" value="F"> Falso</label>
+
+<div class="feedback" id="f10"></div>
+</div>
+
+<!-- 11 -->
+<div class="question">
+<p>11. ¿Cuál es el plazo para solicitar embargo en transferencia de fondo de comercio?</p>
+
+<label><input type="radio" name="q11" value="a"> 5 días</label>
+<label><input type="radio" name="q11" value="b"> 10 días</label>
+<label><input type="radio" name="q11" value="c"> 20 días</label>
+
+<div class="feedback" id="f11"></div>
+</div>
+
+<!-- 12 -->
+<div class="question">
+<p>12. ¿Qué es la póliza?</p>
+
+<label><input type="radio" name="q12" value="a"> Documento del seguro</label>
+<label><input type="radio" name="q12" value="b"> Precio del seguro</label>
+<label><input type="radio" name="q12" value="c"> Garantía prendaria</label>
+
+<div class="feedback" id="f12"></div>
+</div>
+
+<!-- 13 -->
+<div class="question">
+<p>13. ¿Qué es la prima?</p>
+
+<label><input type="radio" name="q13" value="a"> El precio del seguro</label>
+<label><input type="radio" name="q13" value="b"> El contrato</label>
+<label><input type="radio" name="q13" value="c"> El riesgo</label>
+
+<div class="feedback" id="f13"></div>
+</div>
+
+<!-- 14 -->
+<div class="question">
+<p>14. ¿Qué es la prenda flotante?</p>
+
+<label><input type="radio" name="q14" value="a"> Recae sobre bienes individualizados</label>
+<label><input type="radio" name="q14" value="b"> Recae sobre conjuntos variables de bienes</label>
+<label><input type="radio" name="q14" value="c"> Recae sobre inmuebles</label>
+
+<div class="feedback" id="f14"></div>
+</div>
+
+<!-- 15 -->
+<div class="question">
+<p>15. ¿Qué es el valor llave?</p>
+
+<label><input type="radio" name="q15" value="a"> Valor del alquiler</label>
+<label><input type="radio" name="q15" value="b"> Valor inmaterial derivado de clientela y prestigio</label>
+<label><input type="radio" name="q15" value="c"> Valor de mercadería</label>
+
+<div class="feedback" id="f15"></div>
+</div>
+
+<!-- 16 -->
+<div class="question">
+<p>16. La carta de porte acredita el contrato de transporte.</p>
+
+<label><input type="radio" name="q16" value="V"> Verdadero</label>
+<label><input type="radio" name="q16" value="F"> Falso</label>
+
+<div class="feedback" id="f16"></div>
+</div>
+
+<!-- 17 -->
+<div class="question">
+<p>17. El canon es el pago por el uso y goce en leasing.</p>
+
+<label><input type="radio" name="q17" value="V"> Verdadero</label>
+<label><input type="radio" name="q17" value="F"> Falso</label>
+
+<div class="feedback" id="f17"></div>
+</div>
+
+<!-- 18 -->
+<div class="question">
+<p>18. ¿Quién asume el riesgo en el contrato de seguro?</p>
+
+<label><input type="radio" name="q18" value="a"> El asegurador</label>
+<label><input type="radio" name="q18" value="b"> El tomador</label>
+<label><input type="radio" name="q18" value="c"> El beneficiario</label>
+
+<div class="feedback" id="f18"></div>
+</div>
+
+<!-- 19 -->
+<div class="question">
+<p>19. ¿Qué libro es obligatorio?</p>
+
+<label><input type="radio" name="q19" value="a"> Libro Diario</label>
+<label><input type="radio" name="q19" value="b"> Libro de Caja chica</label>
+<label><input type="radio" name="q19" value="c"> Libro de compras personales</label>
+
+<div class="feedback" id="f19"></div>
+</div>
+
+<!-- 20 -->
+<div class="question">
+<p>20. El agente representa al empresario automáticamente.</p>
+
+<label><input type="radio" name="q20" value="V"> Verdadero</label>
+<label><input type="radio" name="q20" value="F"> Falso</label>
+
+<div class="feedback" id="f20"></div>
+</div>
+
+<button type="button" onclick="corregir()">
+Enviar examen
+</button>
+
+</form>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+function corregir(){
+
+const respuestas = {
+
+q1:"F",
+q2:"F",
+q3:"V",
+q4:"V",
+q5:"V",
+q6:"V",
+q7:"F",
+q8:"V",
+q9:"F",
+q10:"V",
+q11:"c",
+q12:"a",
+q13:"a",
+q14:"b",
+q15:"b",
+q16:"V",
+q17:"V",
+q18:"a",
+q19:"a",
+q20:"F"
+
+};
+
+const textos = {
+
+q1:"Falso. La prima es el precio del seguro.",
+q2:"Falso. No es obligatorio matricularse.",
+q3:"Verdadero.",
+q4:"Verdadero.",
+q5:"Verdadero.",
+q6:"Verdadero.",
+q7:"Falso. La compra es opcional.",
+q8:"Verdadero.",
+q9:"Falso.",
+q10:"Verdadero.",
+q11:"20 días.",
+q12:"La póliza es el documento del seguro.",
+q13:"La prima es el precio del seguro.",
+q14:"La prenda flotante recae sobre bienes variables.",
+q15:"Valor derivado de clientela y prestigio.",
+q16:"Verdadero.",
+q17:"Verdadero.",
+q18:"El asegurador.",
+q19:"Libro Diario.",
+q20:"Falso."
+
+};
+
+let aciertos = 0;
+
+for(let key in respuestas){
+
+let seleccion = document.querySelector(`input[name="${key}"]:checked`);
+let feedback = document.getElementById("f"+key.substring(1));
+
+if(seleccion){
+
+if(seleccion.value === respuestas[key]){
+
+aciertos++;
+
+feedback.innerHTML = "✅ Correcto. " + textos[key];
+feedback.className = "feedback correct";
+
+}else{
+
+feedback.innerHTML = "❌ Incorrecto. " + textos[key];
+feedback.className = "feedback incorrect";
+
+}
+
+}else{
+
+feedback.innerHTML = "⚠️ Sin responder. " + textos[key];
+feedback.className = "feedback incorrect";
+
+}
+
+}
+
+document.getElementById("resultado").style.display="block";
+
+document.getElementById("resultado").innerHTML =
+"<h2>Resultado Final</h2>" +
+"<p>Acertaste <strong>" + aciertos + "</strong> de <strong>20</strong> preguntas.</p>";
+
+}
+
+</script>
+
+</body>
+</html>
